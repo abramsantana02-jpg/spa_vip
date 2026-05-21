@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masajes Profesionales - Manzanillo, Colima</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Modal de Registro -->
+    <div id="registroModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>¡Hola! Agendar tu Masaje</h2>
+            <p>Cuéntame un poco sobre ti para reservar tu cita</p>
+            <form id="registroForm" action="php/registro.php" method="POST">
+                <input type="text" name="nombre" placeholder="Nombre completo" required>
+                <input type="email" name="correo" placeholder="Correo electrónico" required>
+                <input type="tel" name="telefono" placeholder="Número de teléfono" required>
+                <select name="servicio" required>
+                    <option value="">Selecciona un servicio</option>
+                    <option value="masaje_relajante">Masaje Relajante - $50</option>
+                    <option value="masaje_deportivo">Masaje Deportivo - $60</option>
+                    <option value="masaje_terapeutico">Masaje Terapéutico - $70</option>
+                    <option value="masaje_couples">Masaje en Pareja - $120</option>
+                </select>
+                <input type="date" name="fecha_cita" placeholder="Fecha de cita" required>
+                <input type="time" name="hora_cita" placeholder="Hora de cita" required>
+                <textarea name="comentarios" placeholder="Comentarios o preferencias especiales" rows="4"></textarea>
+                <button type="submit" class="btn-primary">Registrarse</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-spa"></i> Masajes Pro
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#ubicacion">Ubicación</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <button class="btn-registro" onclick="abrirRegistro()">Reservar Cita</button>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header id="inicio" class="header">
+        <div class="header-content">
+            <h1>Te Ofrezco Masajes que Transforman</h1>
+            <p>Deja que tus músculos se relajen y tu mente descanse en un espacio de paz</p>
+            <button class="btn-primary" onclick="abrirRegistro()">Agendar mi Masaje</button>
+        </div>
+    </header>
+
+    <!-- Servicios -->
+    <section id="servicios" class="servicios">
+        <div class="container">
+            <h2>Lo que Hago para Ti</h2>
+            <div class="servicios-grid">
+                <div class="servicio-card">
+                    <i class="fas fa-hands"></i>
+                    <h3>Masaje Relajante</h3>
+                    <p>Mi especialidad. Masaje corporal completo diseñado para liberar toda la tensión acumulada en tu día. Perfecto para desconectarte del estrés.</p>
+                    <p class="precio">$50</p>
+                </div>
+                <div class="servicio-card">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Masaje Deportivo</h3>
+                    <p>Para los que están en movimiento. Ayuda a la recuperación muscular, mejora la flexibilidad y prepara tu cuerpo para el siguiente nivel.</p>
+                    <p class="precio">$60</p>
+                </div>
+                <div class="servicio-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Masaje Terapéutico</h3>
+                    <p>Cuando el dolor es real. Técnicas especializadas para esos dolores crónicos que no te dejan vivir. Recupera tu calidad de vida.</p>
+                    <p class="precio">$70</p>
+                </div>
+                <div class="servicio-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Masaje en Pareja</h3>
+                    <p>Una experiencia compartida. Relájense juntos en un ambiente tranquilo. Perfecto para parejas que quieren conectar y descansar.</p>
+                    <p class="precio">$120</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería de Fotos -->
+    <section id="galeria" class="galeria">
+        <div class="container">
+            <h2>Esto es lo que Conseguirás</h2>
+            <p class="galeria-subtitle">Mira lo que tus músculos y tu mente merecen</p>
+            <div class="galeria-grid">
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&h=400&fit=crop" alt="Masaje relajante profesional">
+                    <div class="galeria-overlay">
+                        <p>Ambiente Tranquilo</p>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1540575467063-178f50002ce4?w=600&h=400&fit=crop" alt="Zona de descanso profesional">
+                    <div class="galeria-overlay">
+                        <p>Momentos de Paz</p>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1599599810694-14ae90a400e4?w=600&h=400&fit=crop" alt="Masaje spa profesional">
+                    <div class="galeria-overlay">
+                        <p>Cuidado Profesional</p>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1535241749838-299277b6305f?w=600&h=400&fit=crop" alt="Cliente disfrutando masaje">
+                    <div class="galeria-overlay">
+                        <p>Experiencias Relajantes</p>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1598900712906-19c098dd4dc9?w=600&h=400&fit=crop" alt="Terapia de bienestar">
+                    <div class="galeria-overlay">
+                        <p>Bienestar Total</p>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1541974697785-fc7b9d74c2c1?w=600&h=400&fit=crop" alt="Masaje en pareja">
+                    <div class="galeria-overlay">
+                        <p>Experiencia Compartida</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación -->
+    <section id="ubicacion" class="ubicacion">
+        <div class="container">
+            <h2>Dónde Me Encuentras</h2>
+            <div class="ubicacion-content">
+                <div class="ubicacion-info">
+                    <h3>Mi Consultorio</h3>
+                    <p><strong>Masajes Profesionales - Manzanillo</strong></p>
+                    <p><i class="fas fa-map-marker-alt"></i> Colonia Miramar, Número 15</p>
+                    <p><i class="fas fa-city"></i> Manzanillo, Colima, México</p>
+                    <p><i class="fas fa-phone"></i> <a href="tel:+523145762908">+52 314 576 2908</a></p>
+                    <p><i class="fas fa-clock"></i> Lunes a Domingo: 9:00 AM - 9:00 PM</p>
+                    <div class="horario">
+                        <h4>Horarios</h4>
+                        <ul>
+                            <li>Lunes - Viernes: 9:00 AM - 8:00 PM</li>
+                            <li>Sábado: 10:00 AM - 9:00 PM</li>
+                            <li>Domingo: 10:00 AM - 6:00 PM</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="mapa" class="mapa"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contacto">
+        <div class="container">
+            <h2>Chatea Conmigo</h2>
+            <div class="contacto-content">
+                <div class="contacto-info">
+                    <h3>Comunícate Directamente</h3>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <p><a href="tel:+523145762908">+52 314 576 2908</a></p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Correo Electrónico</h4>
+                            <p><a href="mailto:info@relaxspa.com">info@relaxspa.com</a></p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Dirección</h4>
+                            <p>Colonia Miramar, Número 15<br>Manzanillo, Colima</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contacto-form" action="php/contacto.php" method="POST">
+                    <h3>Escríbeme Aquí</h3>
+                    <input type="text" name="nombre" placeholder="Tu nombre" required>
+                    <input type="email" name="correo" placeholder="Tu correo electrónico" required>
+                    <input type="tel" name="telefono" placeholder="Tu teléfono" required>
+                    <select name="asunto" required>
+                        <option value="">Selecciona un asunto</option>
+                        <option value="reserva">Consulta sobre Reserva</option>
+                        <option value="servicios">Información de Servicios</option>
+                        <option value="promociones">Promociones</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                    <textarea name="mensaje" placeholder="Tu mensaje" rows="5" required></textarea>
+                    <button type="submit" class="btn-primary">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Masajes Profesionales. Hecho con dedicación para tu bienestar.</p>
+            <p>Manzanillo, Colima | Contacto: <a href="tel:+523145762908">+52 314 576 2908</a></p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/mapa.js"></script>
+</body>
+</html>
